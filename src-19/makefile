@@ -21,7 +21,7 @@ ZSTD_VERSION=1.5.7
 GDAL_VERSION=3.13.3
 
 # https://libgeos.org/usage/download/
-GEOS_VERSION=3.15.0
+GEOS_VERSION=3.15.1
 
 # http://www.ijg.org
 JPEG_VERSION=10
@@ -57,7 +57,7 @@ LIBXSLT_VERSION=1.1.45
 LIBXSLT_VERSION_MAJOR=$(shell echo $(LIBXSLT_VERSION) | sed -E 's/^([0-9]+\.[0-9]+)\..*$$/\1/')
 
 # https://openssl-library.org/source/index.html
-OPENSSL_VERSION=3.5.9
+OPENSSL_VERSION=3.5.10
 
 # https://proj.org/download.html
 # https://github.com/OSGeo/PROJ/releases
@@ -105,7 +105,7 @@ PLDEBUGGER_VERSION=1.10
 PGVECTOR_VERSION=0.8.7
 
 # https://github.com/pgRouting/pgrouting/releases
-PGROUTING_VERSION=4.0.2
+PGROUTING_VERSION=4.0.3
 PGROUTING_VERSION_MAJOR=$(shell echo $(PGROUTING_VERSION) | sed -E 's/^([0-9]+\.[0-9]+)\..*$$/\1/')
 
 # https://github.com/plv8/pljs/tags
@@ -156,8 +156,7 @@ export CFLAGS CXXFLAGS MACOSX_DEPLOYMENT_TARGET CMAKE_OSX_ARCHITECTURES ICU_LIBS
 CURL=/usr/bin/curl --location --silent --show-error --remote-name --fail --remove-on-error
 TAR=/usr/bin/tar xzf
 
-# limited set of targets for now
-# scheduled for unbundling in Postgres.app 3 (pg19): wal2json pljs pldebugger pgrouting (?)
+# unbundled in Postgres.app 3 (pg19): wal2json pljs pldebugger pgrouting
 all: postgresql auth_permission_dialog pgvector postgis
 clean: clean-postgresql clean-auth_permission_dialog clean-lz4 clean-zstd clean-openssl clean-icu clean-libxml2 clean-libxslt clean-libedit clean-libjpeg clean-libgeos clean-libgdal clean-libproj clean-json-c clean-abseil clean-protobuf clean-protobuf-c clean-libtiff clean-libpng clean-openjpeg clean-netcdf clean-gmp clean-mpfr clean-boost clean-nlohmann-json clean-cgal clean-sfcgal clean-postgis clean-plv8 clean-wal2json clean-pldebugger clean-pgvector clean-pgrouting clean-pljs
 	rm -Rf "$(PREFIX)"

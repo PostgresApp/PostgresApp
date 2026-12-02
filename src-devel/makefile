@@ -54,7 +54,7 @@ ZSTD_VERSION=1.5.7
 GDAL_VERSION=3.13.3
 
 # https://libgeos.org/usage/download/
-GEOS_VERSION=3.15.0
+GEOS_VERSION=3.15.1
 
 # http://www.ijg.org
 JPEG_VERSION=10
@@ -91,7 +91,7 @@ LIBXSLT_VERSION_MAJOR=$(shell echo $(LIBXSLT_VERSION) | sed -E 's/^([0-9]+\.[0-9
 
 # https://openssl-library.org/source/index.html
 # 4.2 will likely become the next LTS in 2027-04
-OPENSSL_VERSION=4.1.0
+OPENSSL_VERSION=4.1.1
 
 # https://proj.org/download.html
 # https://github.com/OSGeo/PROJ/releases
@@ -141,7 +141,7 @@ PLDEBUGGER_VERSION=1.10
 PGVECTOR_VERSION=0.8.7
 
 # https://github.com/pgRouting/pgrouting/releases
-PGROUTING_VERSION=4.0.2
+PGROUTING_VERSION=4.0.3
 PGROUTING_VERSION_MAJOR=$(shell echo $(PGROUTING_VERSION) | sed -E 's/^([0-9]+\.[0-9]+)\..*$$/\1/')
 
 # https://github.com/plv8/pljs/tags
