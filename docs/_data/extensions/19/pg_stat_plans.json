@@ -1,6 +1,6 @@
 {
     "title": "pg_stat_plans",
-    "description": "Track per-plan call counts, execution times and EXPLAIN texts in Postgres. Find out more at <a href='https://github.com/pganalyze/pg_stat_plans'>github.com/pganalyze/pg_stat_plans</a>",
+    "description": "Track per-plan call counts, execution times and EXPLAIN texts in Postgres. Find out more at <a href='https://github.com/pganalyze/pg_stat_plans'>github.com/pganalyze/pg_stat_plans</a>. Please follow the [pg_stat_plans setup instructions for Postgres.app](pg_stat_plans.html) after installing this extension.",
     "info_url": "https://github.com/pganalyze/pg_stat_plans",
     "version": "2.1.1",
     "download_url": "https://github.com/PostgresApp/Extensions/releases/download/2026-11-19/pg_stat_plans-pg19-2.1.1.pkg"
