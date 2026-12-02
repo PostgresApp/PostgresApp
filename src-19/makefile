@@ -99,7 +99,7 @@ OPENJPEG_VERSION=2.5.4
 NETCDF_VERSION=4.9.2
 
 # https://github.com/EnterpriseDB/pldebugger/releases
-PLDEBUGGER_VERSION=1.10
+PLDEBUGGER_VERSION=1.11
 
 # https://github.com/pgvector/pgvector/tags
 PGVECTOR_VERSION=0.8.7
@@ -1110,9 +1110,6 @@ $(PREFIX)/lib/postgresql/plugin_debugger.dylib: pldebugger-${PLDEBUGGER_VERSION}
 
 pldebugger-${PLDEBUGGER_VERSION}/Makefile: pldebugger-${PLDEBUGGER_VERSION}.tar.gz
 	$(TAR) $<
-	# patch for pg19 compatibility https://github.com/EnterpriseDB/pldebugger/pull/36
-	patch -b -d "pldebugger-${PLDEBUGGER_VERSION}" -p1 <patches/pldebugger-pg19-lwlock.patch
-	patch -b -d "pldebugger-${PLDEBUGGER_VERSION}" -p1 <patches/pldebugger-pg19-shmeminithash.patch
 	touch $@
 
 pldebugger-${PLDEBUGGER_VERSION}.tar.gz:

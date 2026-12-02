@@ -88,7 +88,7 @@ OPENJPEG_VERSION=2.5.4
 NETCDF_VERSION=4.9.2
 
 # https://github.com/EnterpriseDB/pldebugger/tags
-PLDEBUGGER_VERSION=1.8
+PLDEBUGGER_VERSION=1.11
 
 # https://github.com/pgvector/pgvector/tags
 PGVECTOR_VERSION=0.8.7
