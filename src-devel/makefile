@@ -69,7 +69,7 @@ MPFR_VERSION=4.2.2
 BOOST_VERSION=1_92_0
 
 # https://github.com/CGAL/cgal/releases
-CGAL_VERSION=6.2.1
+CGAL_VERSION=6.3-beta1
 
 # https://gitlab.com/sfcgal/SFCGAL/-/releases
 SFCGAL_VERSION=2.3.0
