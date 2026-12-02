@@ -47,7 +47,7 @@ POSTGRESAPP_VERSION=$(POSTGRES_VERSION)
 LZ4_VERSION=1.11.1
 
 # https://github.com/facebook/zstd/releases
-ZSTD_VERSION=1.5.7
+ZSTD_VERSION=1.6.0
 
 # https://github.com/OSGeo/gdal/releases
 # http://download.osgeo.org/gdal/
