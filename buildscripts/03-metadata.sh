@@ -60,7 +60,8 @@ fi
 LOG_DIR="$BUILD_DIR/log"
 ARCHIVE_PATH="$BUILD_DIR"/Postgres.xcarchive
 DMG_DST_PATH="$BUILD_DIR"/Postgres-$POSTGRESAPP_SHORT_VERSION-${PG_BINARIES_VERSIONS//_/-}.dmg
-SIGNATURE_PATH="$BUILD_DIR"/Postgres-$POSTGRESAPP_SHORT_VERSION-${PG_BINARIES_VERSIONS//_/-}-signature.txt
+SIGNATURE_DSA_PATH="$BUILD_DIR"/Postgres-$POSTGRESAPP_SHORT_VERSION-${PG_BINARIES_VERSIONS//_/-}-signature-dsa.txt
+SIGNATURE_ED25519_PATH="$BUILD_DIR"/Postgres-$POSTGRESAPP_SHORT_VERSION-${PG_BINARIES_VERSIONS//_/-}-signature-ed25519.txt
 APPCAST_PATH="$BUILD_DIR"/updates_$PG_BINARIES_VERSIONS.xml
 BUILD_HISTORY_PATH="$BUILD_DIR"/build-history
 SLICE_UUID_PATH="$BUILD_DIR"/slice-uuids
@@ -77,7 +78,8 @@ echo "Done"
 
 # sign update
 echo -n "Signing... "
-./sign_update "$DMG_DST_PATH" "$SPARKLE_SIGNING_KEY" >"$SIGNATURE_PATH" 2>"$LOG_DIR/10-sign_update_error.log"
+./sign_update "$DMG_DST_PATH" "$SPARKLE_SIGNING_KEY" >"$SIGNATURE_DSA_PATH" 2>"$LOG_DIR/10-sign_update_error.log"
+./sign_update_ed --account postgresapp "$DMG_DST_PATH" -p >"$SIGNATURE_ED25519_PATH" 2>>"$LOG_DIR/10-sign_update_error.log"
 echo "Done"
 
 echo -n "Getting version info... "
@@ -121,7 +123,8 @@ $(
 		sparkle:shortVersionString="$POSTGRESAPP_SHORT_VERSION"
 		length="$(stat -f %z "$DMG_DST_PATH")"
 		type="application/octet-stream"
-		sparkle:dsaSignature="$(cat "$SIGNATURE_PATH")"
+		sparkle:dsaSignature="$(cat "$SIGNATURE_DSA_PATH")"
+		sparkle:edSignature="$(cat "$SIGNATURE_ED25519_PATH")"
 		/>
 		<sparkle:minimumSystemVersion>$MACOSX_DEPLOYMENT_TARGET</sparkle:minimumSystemVersion>
 	</item>
@@ -142,10 +145,11 @@ echo -n "Generating Slice UUIDs... "
 echo "Done"
 
 echo
-echo "          Path: $DMG_DST_PATH"
-echo "          Size:" $(stat -f %z "$DMG_DST_PATH")
-echo "     Signature:" $(cat "$SIGNATURE_PATH")
-echo "       Appcast: $APPCAST_PATH"
-echo " Build History: $BUILD_HISTORY_PATH"
-echo "   Slice UUIDs: $SLICE_UUID_PATH"
+echo "               Path: $DMG_DST_PATH"
+echo "               Size:" $(stat -f %z "$DMG_DST_PATH")
+echo "    Signature (DSA):" $(cat "$SIGNATURE_DSA_PATH")
+echo "Signature (Ed25519):" $(cat "$SIGNATURE_ED25519_PATH")
+echo "            Appcast: $APPCAST_PATH"
+echo "      Build History: $BUILD_HISTORY_PATH"
+echo "        Slice UUIDs: $SLICE_UUID_PATH"
 echo

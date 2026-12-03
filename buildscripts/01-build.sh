@@ -117,8 +117,9 @@ for VERSION in ${PG_BINARIES_VERSIONS//_/ }; do
 done
 
 codesign --force --timestamp --options runtime --sign "$CODE_SIGN_IDENTITY" \
-	"$APP"/Contents/Frameworks/Sparkle.framework/Versions/A/Resources/Autoupdate.app/Contents/MacOS/Autoupdate \
-	"$APP"/Contents/Frameworks/Sparkle.framework/Versions/A/Sparkle \
+	"$APP"/Contents/Frameworks/Sparkle.framework/Versions/B/Autoupdate \
+	"$APP"/Contents/Frameworks/Sparkle.framework/Versions/B/Updater.app \
+	"$APP"/Contents/Frameworks/Sparkle.framework \
 	"$APP"/Contents/Library/LoginItems/PostgresLoginHelper.app \
 	>>"$LOG_DIR/04-codesign.log" 2>&1
 
