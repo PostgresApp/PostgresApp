@@ -10,14 +10,14 @@ import Cocoa
 import Sparkle
 import ServiceManagement
 
-class AppDelegate: NSObject, NSApplicationDelegate, SUUpdaterDelegate, NSAlertDelegate, NSMenuDelegate {
+class AppDelegate: NSObject, NSApplicationDelegate, SPUUpdaterDelegate, NSAlertDelegate, NSMenuDelegate {
 	
 	let serverManager: ServerManager = ServerManager.shared
 	
 	let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
 	let statusIcon = NSImage(named: "statusicon")!
 
-	@IBOutlet var sparkleUpdater: SUUpdater!
+	@IBOutlet var sparkleUpdater: SPUStandardUpdaterController!
 	@IBOutlet var mainWindowMenuItem: NSMenuItem!
 		
 	func isFirstLaunch() -> Bool {
@@ -222,8 +222,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, SUUpdaterDelegate, NSAlertDe
 		NSWorkspace.shared.open(URL(string: "https://postgresapp.com/l/help/")!)
 	}
 	
-	// SUUpdater delegate methods
-	func updater(_ updater: SUUpdater, willInstallUpdate item: SUAppcastItem) {
+	// SPUUpdaterDelegate methods
+	func updater(_ updater: SPUUpdater, willInstallUpdate item: SUAppcastItem) {
 		for server in serverManager.servers where server.running {
 			try? server.stopSync()
 		}

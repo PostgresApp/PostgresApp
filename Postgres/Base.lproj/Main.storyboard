@@ -599,9 +599,9 @@
                         <outlet property="sparkleUpdater" destination="Bsl-R6-Brt" id="0Iu-wq-WeQ"/>
                     </connections>
                 </customObject>
-                <customObject id="Bsl-R6-Brt" customClass="SUUpdater">
+                <customObject id="Bsl-R6-Brt" customClass="SPUStandardUpdaterController">
                     <connections>
-                        <outlet property="delegate" destination="Voe-Tx-rLC" id="2YS-7H-tb1"/>
+                        <outlet property="updaterDelegate" destination="Voe-Tx-rLC" id="2YS-7H-tb1"/>
                     </connections>
                 </customObject>
                 <customObject id="Ady-hI-5gd" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
