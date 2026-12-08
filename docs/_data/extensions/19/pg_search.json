@@ -1,0 +1,7 @@
+{
+    "title": "pg_search (ParadeDB)",
+    "description": "<a href='https://paradedb.com/'>ParadeDB</a> adds full text search and analytics to PostgreSQL",
+    "info_url": "https://paradedb.com/",
+    "version": "0.28.0",
+    "download_url": "https://github.com/paradedb/paradedb/releases/download/v0.28.0/pg_search-pg19-0.28.0.pkg"
+}
